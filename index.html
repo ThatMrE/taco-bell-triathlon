@@ -3,8 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taco Bell Triathlon &mdash; Swim. Bike. Run. Eat Tacos.</title>
+  <title>Taco Bell Triathlon — Swim. Bike. Run. Eat Tacos.</title>
   <meta name="description" content="The Unofficial Taco Bell Triathlon. 1.5km swim, 40km bike, 10km run, 6 Taco Bells. Pacifica to Mission Bay, San Francisco. Organized by Elliot Roth.">
+  <link rel="canonical" href="https://tacobelltriathlon.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Taco Bell Triathlon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Taco Bell Triathlon — Swim. Bike. Run. Eat Tacos.">
+  <meta property="og:description" content="The Unofficial Taco Bell Triathlon. 1.5km swim, 40km bike, 10km run, 6 Taco Bells. Pacifica to Mission Bay, San Francisco. Organized by Elliot Roth.">
+  <meta property="og:url" content="https://tacobelltriathlon.com/">
+  <meta property="og:image" content="https://tacobelltriathlon.com/favicon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Taco Bell Triathlon — Swim. Bike. Run. Eat Tacos.">
+  <meta name="twitter:description" content="The Unofficial Taco Bell Triathlon. 1.5km swim, 40km bike, 10km run, 6 Taco Bells. Pacifica to Mission Bay, San Francisco. Organized by Elliot Roth.">
+  <meta name="twitter:image" content="https://tacobelltriathlon.com/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -12,6 +25,8 @@
     :root {
       --tb-purple: #6D1D8C;
       --tb-pink: #E91E8C;
+      --tb-pink-btn: #c4167a;
+      --tb-pink-btn-hover: #a31268;
       --tb-yellow: #F5C842;
       --tb-red: #C8102E;
       --dark: #0d0008;
@@ -68,7 +83,7 @@
 
     .nav-cta {
       display: inline-block;
-      background: var(--tb-pink);
+      background: var(--tb-pink-btn);
       color: white;
       padding: 0.6rem 1.5rem;
       font-family: 'Space Mono', monospace;
@@ -167,7 +182,7 @@
     .stat-divider {
       font-size: 2rem;
       color: var(--tb-pink);
-      opacity: 0.4;
+      opacity: 0.82;
       align-self: center;
     }
 
@@ -190,14 +205,14 @@
       transition: all 0.2s;
     }
 
-    .btn-pink { background: var(--tb-pink); color: white; }
-    .btn-pink:hover { background: #ff2aa0; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(233,30,140,0.4); }
+    .btn-pink { background: var(--tb-pink-btn); color: white; }
+    .btn-pink:hover { background: var(--tb-pink-btn-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(233,30,140,0.4); }
 
     .btn-yellow { background: var(--tb-yellow); color: var(--dark); }
     .btn-yellow:hover { background: #ffd54f; transform: translateY(-2px); }
 
-    .btn-outline { background: transparent; color: var(--cream); border: 1px solid rgba(253,245,228,0.3); }
-    .btn-outline:hover { border-color: var(--tb-yellow); color: var(--tb-yellow); }
+    .btn-outline { background: transparent; color: var(--cream); border: 1px solid rgba(253,245,228,0.72); }
+    .btn-outline:hover { background: var(--tb-yellow); border-color: var(--tb-yellow); color: var(--dark); }
 
     /* ── QUOTE ── */
     .quote-band {
@@ -330,7 +345,7 @@
       font-family: 'Anton', sans-serif;
       font-size: 2.5rem;
       color: var(--tb-pink);
-      opacity: 0.3;
+      opacity: 0.82;
       line-height: 1;
       min-width: 2.5rem;
       flex-shrink: 0;
@@ -519,7 +534,7 @@
       font-family: 'Anton', sans-serif;
       font-size: 1.8rem;
       color: var(--tb-pink);
-      opacity: 0.3;
+      opacity: 0.82;
       line-height: 1;
       min-width: 2rem;
       flex-shrink: 0;
@@ -588,7 +603,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(253,245,228,0.3);
+      color: rgba(253,245,228,0.78);
       transition: color 0.2s;
     }
     .footer-links a:hover { color: var(--tb-yellow); }
@@ -596,7 +611,7 @@
     .disclaimer {
       font-family: 'Space Mono', monospace;
       font-size: 0.6rem;
-      color: rgba(253,245,228,0.2);
+      color: rgba(253,245,228,0.72);
       letter-spacing: 0.05em;
       text-align: center;
       padding: 1rem 3rem;
@@ -615,19 +630,69 @@
       .stat-divider { display: none; }
       footer { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
     }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: 0.6rem;
+      background: var(--tb-yellow);
+      color: var(--dark);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.7rem 1rem;
+      z-index: 200;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .skip-link:focus {
+      clip: auto;
+      clip-path: none;
+      width: auto;
+      height: auto;
+      overflow: visible;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--tb-yellow);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .btn-pink:hover,
+      .btn-yellow:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- NAV -->
-  <nav>
+  <nav aria-label="Primary">
     <div class="nav-logo">
       &#x1F32E; Taco Bell Triathlon
       <small>Unofficial &middot; Pacifica to Mission Bay &middot; SF</small>
     </div>
-    <a class="nav-cta" href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener">RSVP &rarr;</a>
+    <a class="nav-cta" href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener noreferrer">RSVP &rarr;</a>
   </nav>
 
+  <main id="main">
   <!-- HERO -->
   <section class="hero">
     <p class="hero-eyebrow">&#x1F32E; The Unofficial &middot; Bay Area &middot; Taco Bell Triathlon</p>
@@ -661,7 +726,7 @@
     </div>
 
     <div class="hero-actions">
-      <a href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener" class="btn btn-pink">RSVP on Partiful</a>
+      <a href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener noreferrer" class="btn btn-pink">RSVP on Partiful</a>
       <a href="#course" class="btn btn-outline">The Course</a>
     </div>
   </section>
@@ -721,7 +786,7 @@
         <div>
           <h4>Taco Bell, Daly City <span class="stop-leg-badge badge-bike">Bike</span></h4>
           <p class="stop-location">Daly City, CA &mdash; First bike waypoint</p>
-          <p>First stop after the climb out of Pacifica. You earned it. <a href="https://maps.app.goo.gl/sFGnfJkX8dwzMniR9" target="_blank" rel="noopener" style="color:var(--tb-pink);">Directions &rarr;</a></p>
+          <p>First stop after the climb out of Pacifica. You earned it. <a href="https://maps.app.goo.gl/sFGnfJkX8dwzMniR9" target="_blank" rel="noopener noreferrer" style="color:var(--tb-pink);">Directions &rarr;</a></p>
         </div>
       </div>
 
@@ -731,7 +796,7 @@
         <div>
           <h4>Taco Bell, Sunset District <span class="stop-leg-badge badge-bike">Bike</span></h4>
           <p class="stop-location">Sunset, San Francisco, CA</p>
-          <p>Mid-bike refuel on the way through the Sunset before hitting the Great Highway. <a href="https://maps.app.goo.gl/8iJKkGqVD8fQwxsu9" target="_blank" rel="noopener" style="color:var(--tb-pink);">Directions &rarr;</a></p>
+          <p>Mid-bike refuel on the way through the Sunset before hitting the Great Highway. <a href="https://maps.app.goo.gl/8iJKkGqVD8fQwxsu9" target="_blank" rel="noopener noreferrer" style="color:var(--tb-pink);">Directions &rarr;</a></p>
         </div>
       </div>
 
@@ -741,7 +806,7 @@
         <div>
           <h4>Taco Bell, Inner Richmond <span class="stop-leg-badge badge-bike">Bike &rarr; Run Transition</span></h4>
           <p class="stop-location">Inner Richmond, San Francisco, CA &mdash; Lunch 11:30&ndash;12:30</p>
-          <p>After 4 laps of the Golden Gate Park Polo Fields, stop here for lunch. Lock bikes in the Uhaul. Begin run. <a href="https://maps.app.goo.gl/JKt8okHwVBQ7HfhX7" target="_blank" rel="noopener" style="color:var(--tb-pink);">Directions &rarr;</a></p>
+          <p>After 4 laps of the Golden Gate Park Polo Fields, stop here for lunch. Lock bikes in the Uhaul. Begin run. <a href="https://maps.app.goo.gl/JKt8okHwVBQ7HfhX7" target="_blank" rel="noopener noreferrer" style="color:var(--tb-pink);">Directions &rarr;</a></p>
         </div>
       </div>
 
@@ -751,7 +816,7 @@
         <div>
           <h4>Taco Bell, Little Saigon <span class="stop-leg-badge badge-run">Run</span></h4>
           <p class="stop-location">Tenderloin / Little Saigon, San Francisco, CA</p>
-          <p>Mid-run fuel stop. You are close. Do not stop now. <a href="https://maps.app.goo.gl/Hc5RKCZoS7nsF2KR9" target="_blank" rel="noopener" style="color:var(--tb-pink);">Directions &rarr;</a></p>
+          <p>Mid-run fuel stop. You are close. Do not stop now. <a href="https://maps.app.goo.gl/Hc5RKCZoS7nsF2KR9" target="_blank" rel="noopener noreferrer" style="color:var(--tb-pink);">Directions &rarr;</a></p>
         </div>
       </div>
 
@@ -761,7 +826,7 @@
         <div>
           <h4>Taco Bell Cantina, Mission Bay <span class="stop-leg-badge badge-finish">Finish Line</span></h4>
           <p class="stop-location">Mission Bay / SoMa, San Francisco, CA &mdash; 2:00pm</p>
-          <p>The finish line. Crunchwrap Supremes. Twisted Freezes. IPAs. Whiskey shots. Margaritas. Boozy Baja Freezes. The Taco Crown awarded to the winner. Bikes delivered from Uhaul. We are all winners here. <a href="https://maps.app.goo.gl/VDivL2A6ZdAWfn9y5" target="_blank" rel="noopener" style="color:var(--tb-pink);">Directions &rarr;</a></p>
+          <p>The finish line. Crunchwrap Supremes. Twisted Freezes. IPAs. Whiskey shots. Margaritas. Boozy Baja Freezes. The Taco Crown awarded to the winner. Bikes delivered from Uhaul. We are all winners here. <a href="https://maps.app.goo.gl/VDivL2A6ZdAWfn9y5" target="_blank" rel="noopener noreferrer" style="color:var(--tb-pink);">Directions &rarr;</a></p>
         </div>
       </div>
     </div>
@@ -823,13 +888,13 @@
         <p class="press-publication">The Bold Italic</p>
         <h3>The First Taco Bell Triathlon Just Happened &mdash; There Were Five People</h3>
         <p>&ldquo;Four sweaty but spritely guys in ragtag race gear (one wearing a ridiculous taco hat) ordering Crunchwrap Supremes, Twisted Freezes, IPAs, and whiskey shots.&rdquo;</p>
-        <a class="press-link" href="https://www.thebolditalic.com/the-first-taco-bell-triathlon-just-happened-there-were-five-people/" target="_blank" rel="noopener">Read the Full Story &rarr;</a>
+        <a class="press-link" href="https://www.thebolditalic.com/the-first-taco-bell-triathlon-just-happened-there-were-five-people/" target="_blank" rel="noopener noreferrer">Read the Full Story &rarr;</a>
       </div>
       <div class="press-card">
         <p class="press-publication">SF Funcheap</p>
         <h3>Bay Area&rsquo;s 1st Ever Unofficial &ldquo;Taco Bell Triathlon&rdquo; is Here</h3>
         <p>&ldquo;A triathlon where you eat Taco Bell along the way &mdash; starting at the world&rsquo;s most beautiful Taco Bell in Pacifica. Taco Bell giving you &lsquo;the runs&rsquo; is now taking on a whole new meaning.&rdquo;</p>
-        <a class="press-link" href="https://sf.funcheap.com/city-guide/taco-bell-triathlon/" target="_blank" rel="noopener">Read the Full Story &rarr;</a>
+        <a class="press-link" href="https://sf.funcheap.com/city-guide/taco-bell-triathlon/" target="_blank" rel="noopener noreferrer">Read the Full Story &rarr;</a>
       </div>
     </div>
   </section>
@@ -854,10 +919,11 @@
     <h2>YOU IN?</h2>
     <p>The next Taco Bell Triathlon is coming. RSVP now. Bring a wetsuit. Or don&rsquo;t.</p>
     <div class="cta-btns">
-      <a href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener" class="btn btn-yellow">RSVP on Partiful &rarr;</a>
+      <a href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">RSVP on Partiful &rarr;</a>
       <a href="#course" class="btn btn-outline">View the Course</a>
     </div>
   </div>
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -866,9 +932,9 @@
       <li><a href="#course">Course</a></li>
       <li><a href="#rules">Rules</a></li>
       <li><a href="#press">Press</a></li>
-      <li><a href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener">RSVP</a></li>
+      <li><a href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener noreferrer">RSVP</a></li>
     </ul>
-    <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(253,245,228,0.2); letter-spacing:0.05em;">Organized by Elliot Roth &middot; tacobelltriathlon.com</span>
+    <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(253,245,228,0.72); letter-spacing:0.05em;">Organized by Elliot Roth &middot; tacobelltriathlon.com</span>
   </footer>
 
   <div class="disclaimer">
