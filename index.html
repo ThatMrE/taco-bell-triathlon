@@ -95,6 +95,53 @@
     }
     .nav-cta:hover { background: var(--tb-yellow); color: var(--dark); }
 
+    /* ── DONATE ── */
+    .hero-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tb-yellow);
+      position: relative;
+      margin: -1.25rem 0 2.5rem;
+    }
+    .inline-link { color: var(--tb-yellow); text-decoration: underline; text-underline-offset: 3px; }
+    .inline-link:hover { color: var(--cream); }
+    .donate-section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+    .donate-amounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .donate-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.75rem 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--dark2);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .donate-tile:hover, .donate-tile:focus-visible { border-color: var(--tb-yellow); transform: translateY(-2px); }
+    .donate-tile-featured { border-color: var(--tb-pink); }
+    .donate-amt { font-family: 'Anton', sans-serif; font-size: 3rem; line-height: 1; color: var(--tb-yellow); }
+    .donate-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .donate-fallback { margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    @media (max-width: 800px) {
+      .donate-section { padding: 4rem 1.5rem; }
+      .donate-amounts { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .donate-tile:hover, .donate-tile:focus-visible { transform: none; }
+    }
+
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
@@ -689,7 +736,7 @@
       &#x1F32E; Taco Bell Triathlon
       <small>Unofficial &middot; Pacifica to Mission Bay &middot; SF</small>
     </div>
-    <a class="nav-cta" href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener noreferrer">RSVP &rarr;</a>
+    <a class="nav-cta" href="https://partiful.com/e/LS2wOIhuhJpzfr152JkX" target="_blank" rel="noopener noreferrer">RSVP &rarr;</a>
   </nav>
 
   <main id="main">
@@ -702,6 +749,7 @@
       <span class="line3">RUN. EAT TACOS.</span>
     </h1>
     <p class="hero-sub">6 Taco Bells. 1 Triathlon. 0 Sponsors.</p>
+    <p class="hero-date">Saturday, October 16, 2027 &middot; 7:00am &middot; Pacifica</p>
 
     <div class="stats-row">
       <div class="stat">
@@ -726,8 +774,9 @@
     </div>
 
     <div class="hero-actions">
-      <a href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener noreferrer" class="btn btn-pink">RSVP on Partiful</a>
+      <a href="https://partiful.com/e/LS2wOIhuhJpzfr152JkX" target="_blank" rel="noopener noreferrer" class="btn btn-pink">RSVP on Partiful</a>
       <a href="#course" class="btn btn-outline">The Course</a>
+      <a href="#donate" class="btn btn-outline">Donate</a>
     </div>
   </section>
 
@@ -870,13 +919,43 @@
       </li>
       <li>
         <span class="rule-num">5</span>
-        <p><strong>Entry is pay-what-you-can.</strong> $25 donation suggested via Venmo. Includes a t-shirt if you donate. Taco Bell does not endorse this. Taco Bell does not know about this. Keep it that way.</p>
+        <p><strong>Entry is pay-what-you-can.</strong> $25 donation suggested <a href="#donate" class="inline-link">via Venmo</a>. Includes a t-shirt if you donate. Taco Bell does not endorse this. Taco Bell does not know about this. Keep it that way.</p>
       </li>
       <li>
         <span class="rule-num">6</span>
         <p><strong>This is unofficial.</strong> No streets are closed. No permits exist. No sponsors. Just five strangers (and counting) who saw a LinkedIn post and decided to swim in the Pacific Ocean before eating at six Taco Bells. As one does.</p>
       </li>
     </ul>
+  </section>
+
+  <!-- DONATE -->
+  <section id="donate" class="donate-section">
+    <p class="section-eyebrow">Donate</p>
+    <h2 class="section-title">Fund the Ridiculous.</h2>
+    <p class="section-body">
+      Entry is pay-what-you-can. Donations help cover race-day costs like the Uhaul and the t-shirts.
+      $25 is the suggested amount and gets you a shirt. Everything goes through Venmo to
+      <strong>@elliot-roth</strong>.
+    </p>
+    <div class="donate-amounts">
+      <a class="donate-tile" href="https://venmo.com/elliot-roth?txn=pay&amp;amount=10&amp;note=Taco%20Bell%20Triathlon" target="_blank" rel="noopener noreferrer">
+        <span class="donate-amt">$10</span>
+        <span class="donate-label">One Crunchwrap of support</span>
+      </a>
+      <a class="donate-tile donate-tile-featured" href="https://venmo.com/elliot-roth?txn=pay&amp;amount=25&amp;note=Taco%20Bell%20Triathlon" target="_blank" rel="noopener noreferrer">
+        <span class="donate-amt">$25</span>
+        <span class="donate-label">Suggested &middot; includes a t-shirt</span>
+      </a>
+      <a class="donate-tile" href="https://venmo.com/elliot-roth?txn=pay&amp;amount=50&amp;note=Taco%20Bell%20Triathlon" target="_blank" rel="noopener noreferrer">
+        <span class="donate-amt">$50</span>
+        <span class="donate-label">Taco Crown patron</span>
+      </a>
+    </div>
+    <p class="donate-fallback">
+      Want a different amount, or the buttons did not open Venmo?
+      <a href="https://venmo.com/u/elliot-roth" target="_blank" rel="noopener noreferrer" class="inline-link">Open @elliot-roth on Venmo</a>
+      and add &ldquo;Taco Bell Triathlon&rdquo; as the note.
+    </p>
   </section>
 
   <!-- PRESS -->
@@ -917,9 +996,9 @@
   <!-- CTA -->
   <div class="cta-section">
     <h2>YOU IN?</h2>
-    <p>The next Taco Bell Triathlon is coming. RSVP now. Bring a wetsuit. Or don&rsquo;t.</p>
+    <p>The next Taco Bell Triathlon is Saturday, October 16, 2027. RSVP now. Bring a wetsuit. Or don&rsquo;t.</p>
     <div class="cta-btns">
-      <a href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">RSVP on Partiful &rarr;</a>
+      <a href="https://partiful.com/e/LS2wOIhuhJpzfr152JkX" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">RSVP on Partiful &rarr;</a>
       <a href="#course" class="btn btn-outline">View the Course</a>
     </div>
   </div>
@@ -932,7 +1011,8 @@
       <li><a href="#course">Course</a></li>
       <li><a href="#rules">Rules</a></li>
       <li><a href="#press">Press</a></li>
-      <li><a href="https://partiful.com/e/8fudzDk3HMgxWnZlKYJy" target="_blank" rel="noopener noreferrer">RSVP</a></li>
+      <li><a href="#donate">Donate</a></li>
+      <li><a href="https://partiful.com/e/LS2wOIhuhJpzfr152JkX" target="_blank" rel="noopener noreferrer">RSVP</a></li>
     </ul>
     <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(253,245,228,0.72); letter-spacing:0.05em;">Organized by Elliot Roth &middot; tacobelltriathlon.com</span>
   </footer>
