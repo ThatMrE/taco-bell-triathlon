@@ -8,7 +8,7 @@ This event is not affiliated with, endorsed by, or sponsored by Taco Bell Corp.
 
 ## Local development
 
-The site is static HTML, CSS, and one SVG favicon. There is no install step and no build.
+The site is static HTML, CSS, one SVG favicon, and photos in `images/`. There is no install step and no build.
 
 Preview it locally:
 

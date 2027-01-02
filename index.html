@@ -13,11 +13,16 @@
   <meta property="og:title" content="Taco Bell Triathlon — Swim. Bike. Run. Eat Tacos.">
   <meta property="og:description" content="The Unofficial Taco Bell Triathlon. 1.5km swim, 40km bike, 10km run, 6 Taco Bells. Pacifica to Mission Bay, San Francisco. Organized by Elliot Roth.">
   <meta property="og:url" content="https://tacobelltriathlon.com/">
-  <meta property="og:image" content="https://tacobelltriathlon.com/favicon.svg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://tacobelltriathlon.com/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Plate of tacos al pastor topped with cilantro, onions, corn, and pineapple">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Taco Bell Triathlon — Swim. Bike. Run. Eat Tacos.">
   <meta name="twitter:description" content="The Unofficial Taco Bell Triathlon. 1.5km swim, 40km bike, 10km run, 6 Taco Bells. Pacifica to Mission Bay, San Francisco. Organized by Elliot Roth.">
-  <meta name="twitter:image" content="https://tacobelltriathlon.com/favicon.svg">
+  <meta name="twitter:image" content="https://tacobelltriathlon.com/images/og.jpg">
+  <meta name="twitter:image:alt" content="Plate of tacos al pastor topped with cilantro, onions, corn, and pineapple">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -261,6 +266,29 @@
     .btn-outline { background: transparent; color: var(--cream); border: 1px solid rgba(253,245,228,0.72); }
     .btn-outline:hover { background: var(--tb-yellow); border-color: var(--tb-yellow); color: var(--dark); }
 
+    .hero-figure {
+      position: relative;
+      width: min(880px, 100%);
+      margin: 2.75rem auto 0;
+    }
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      aspect-ratio: 1600 / 1067;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .hero-figure figcaption,
+    .photo-note {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: rgba(253,245,228,0.62);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
     /* ── QUOTE ── */
     .quote-band {
       background: var(--tb-purple);
@@ -330,9 +358,24 @@
     .leg-card {
       background: rgba(233,30,140,0.05);
       border: 1px solid var(--border);
-      padding: 2rem 1.75rem;
+      padding: 0 0 2rem;
       position: relative;
       overflow: hidden;
+    }
+
+    .leg-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 1.25rem;
+    }
+
+    .leg-card .leg-icon,
+    .leg-card h3,
+    .leg-card .leg-dist,
+    .leg-card p {
+      padding-left: 1.75rem;
+      padding-right: 1.75rem;
     }
 
     .leg-card::before {
@@ -665,6 +708,24 @@
       border-top: 1px solid rgba(233,30,140,0.08);
     }
 
+    .photo-credits {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: rgba(253,245,228,0.78);
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+      text-align: center;
+      padding: 0.85rem 3rem 1.15rem;
+      background: #07000a;
+      border-top: 1px solid rgba(233,30,140,0.08);
+    }
+    .photo-credits a {
+      color: var(--tb-yellow);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .photo-credits a:hover { color: var(--tb-yellow); }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 800px) {
       nav { padding: 0.9rem 1.25rem; }
@@ -675,6 +736,9 @@
       .stats-row { gap: 1.5rem; }
       .stat-divider { display: none; }
       footer { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+      .hero-figure { margin-top: 2rem; }
+      .leg-card img { height: 200px; }
+      .photo-credits, .disclaimer { padding-left: 1.5rem; padding-right: 1.5rem; }
     }
 
     .skip-link {
@@ -777,6 +841,17 @@
       <a href="#course" class="btn btn-outline">The Course</a>
       <a href="#recap" class="btn btn-outline">2024 Recap</a>
     </div>
+
+    <figure class="hero-figure">
+      <img
+        src="/images/tacos-al-pastor.webp"
+        alt="Plate of tacos al pastor topped with cilantro, onions, corn, and pineapple"
+        width="1600"
+        height="1067"
+        decoding="async"
+      >
+      <figcaption>Illustrative photo. This is not a Taco Bell Triathlon race picture.</figcaption>
+    </figure>
   </section>
 
   <!-- QUOTE -->
@@ -796,24 +871,49 @@
 
     <div class="legs-grid">
       <div class="leg-card leg-swim">
+        <img
+          src="/images/open-water-swimmer.webp"
+          alt="Open-water swimmer towing a bright safety buoy through blue ocean water"
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
         <div class="leg-icon">&#x1F30A;</div>
         <h3>Swim</h3>
         <div class="leg-dist">1.5 km &middot; 0.9 miles &middot; Ocean</div>
         <p>Pacific Ocean, Pacifica. Cold, choppy, and glorious. Starts and ends on the sand by the Taco Bell. The exact line gets set race week based on surf and water quality, and the swim is off if either looks bad. Wetsuit required. Lifeguards on the water.</p>
       </div>
       <div class="leg-card leg-bike">
+        <img
+          src="/images/cycling-golden-gate-bridge.webp"
+          alt="Cyclists riding along the Golden Gate Bridge in San Francisco"
+          width="1600"
+          height="981"
+          loading="lazy"
+          decoding="async"
+        >
         <div class="leg-icon">&#x1F6B4;</div>
         <h3>Bike</h3>
         <div class="leg-dist">40 km &middot; 25 miles &middot; Road</div>
         <p>Starts brutal with the climb out of Pacifica on local streets (bikes are not allowed on the Highway 1 freeway north of Sharp Park Road), then rewards you with the coast. Through Daly City, Sunset, 4 laps of Golden Gate Park Polo Fields, Inner Richmond. Helmet required. Bring high-vis gear and lights.</p>
       </div>
       <div class="leg-card leg-run">
+        <img
+          src="/images/road-race-runners.webp"
+          alt="Group of runners competing in a road race"
+          width="1600"
+          height="1067"
+          loading="lazy"
+          decoding="async"
+        >
         <div class="leg-icon">&#x1F3C3;</div>
         <h3>Run</h3>
         <div class="leg-dist">10 km &middot; 6 miles &middot; Street</div>
         <p>From Inner Richmond through Little Saigon, ending at Taco Bell Cantina Mission Bay. Bikes locked in Uhaul and driven to finish line. Winner receives the Taco Crown. We are all winners here.</p>
       </div>
     </div>
+    <p class="photo-note">Course photos are illustrative stock images, not pictures from a Taco Bell Triathlon race.</p>
 
     <p class="section-eyebrow" style="margin-bottom:1.5rem;">&#x1F32E; The 6 Taco Bell Aid Stations</p>
     <div class="stops-list">
@@ -1050,6 +1150,20 @@
 
   <div class="disclaimer">
     This event is unofficial and not affiliated with, endorsed by, or sponsored by Taco Bell Corp. Taco Bell&reg; is a registered trademark of Taco Bell Corp. This is just some people who really like tacos and exercise.
+  </div>
+
+  <div class="photo-credits">
+    Photo credits:
+    <a href="https://commons.wikimedia.org/wiki/File:01_Tacos_al_Pastor.jpg" target="_blank" rel="noopener noreferrer">Tacos al pastor</a>
+    by William Neuheisel,
+    <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>;
+    <a href="https://commons.wikimedia.org/wiki/File:Cycling_in_San_Francisco_(167603503).jpg" target="_blank" rel="noopener noreferrer">Cycling in San Francisco</a>
+    by Sharon Mollerus,
+    <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>;
+    <a href="https://commons.wikimedia.org/wiki/File:London_Marathon_24.04.2016_-_DSC04997_(26015726153).jpg" target="_blank" rel="noopener noreferrer">London Marathon runners</a>
+    by JULIAN MASON,
+    <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.
+    Photos resized and converted.
   </div>
 
 </body>
